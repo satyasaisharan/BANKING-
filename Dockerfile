@@ -1,4 +1,5 @@
-FROM openjdk:21-jdk
-EXPOSE 5000
-COPY --from=build /home/app/target/*.jar app.jar
-ENTRYPOINT [ "sh", "-c", "java -jar /app.jar" ]
+FROM bellsoft/liberica-runtime-container:jdk-17-musl 
+ARG JAR_FILE=target/*.jar
+COPY ${JAR_FILE} app.jar
+EXPOSE 8091
+ENTRYPOINT ["java","-jar","/app.jar"]
